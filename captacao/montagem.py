@@ -7,6 +7,7 @@ import os
 import sys
 from typing import Dict
 
+from .adaptadores.fontes.biasi import FonteBiasi
 from .adaptadores.fontes.caixa import FonteCaixa
 from .adaptadores.fontes.megaleiloes import FonteMegaLeiloes
 from .adaptadores.fontes.soleon import FonteSoleon
@@ -32,6 +33,7 @@ FONTES: Dict[str, FonteDeImoveis] = {f.nome: f for f in (
     FonteMegaLeiloes(CLIENTE_WEB, relatar=_relatar),
     FonteSoleon(CLIENTE_WEB, relatar=_relatar),
     FonteZuk(CLIENTE_WEB, relatar=_relatar),
+    FonteBiasi(CLIENTE_WEB, relatar=_relatar),
 )}
 
 

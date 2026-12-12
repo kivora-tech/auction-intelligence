@@ -36,7 +36,7 @@ from .aplicacao.parecer import gerar_parecer
 from .aplicacao.portas import EntradaInvalida, ErroDeAnalise, ErroDeFonte, NaoEncontrado
 
 # escopo que o job diário roda pra cada fonte (coleta_diaria.sh) — os mesmos 3 botões na tela
-ESCOPO_JOB = {"caixa": "SP", "megaleiloes": "SP", "soleon": "todos", "zuk": "SP"}
+ESCOPO_JOB = {"caixa": "SP", "megaleiloes": "SP", "soleon": "todos", "zuk": "SP", "biasi": "SP"}
 
 HTML = os.path.join(os.path.dirname(os.path.abspath(__file__)), "web", "index.html")
 # pdf.js 4.10.38 (Apache 2.0), aprovado pelo Mateus em 16/11/2026: leitor de PDF com trecho em destaque

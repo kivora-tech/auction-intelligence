@@ -20,6 +20,11 @@ funciona, só a leitura de PDF fica desligada.
 - **soleon**: 35 leiloeiros que usam a plataforma Soleon (achados pela lista da JUCESP).
   Recorte = site do leiloeiro. Coleta diária liberada pelo Mateus em 15/11/2026 (robots.txt
   permite; a plataforma não publica termos de uso). PDFs em servidor que proíbe robôs: links.
+- **biasi**: Biasi Leilões, leilões e vendas diretas de bancos (Santander, Itaú, Sicoob...).
+  Recorte = UF. Incluída em 11/12/2026: robots.txt permite tudo e os termos de uso não falam
+  de coleta (mapa de fontes de 15/11, conferido de novo). Lê os leilões abertos da página
+  inicial, a lista de lotes de cada leilão (o endereço do lote termina na UF) e só a página
+  dos lotes do estado. Edital e matrícula ficam em cdn-biasi.blueintra.com, sem robots.txt.
 
     python -m captacao fontes                                      # lista as fontes
     python -m captacao coletar --fonte soleon --recorte todos      # os 35 sites, um por vez (~1 h)
