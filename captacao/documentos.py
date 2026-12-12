@@ -8,6 +8,7 @@ encontrar nada não quer dizer que o documento está limpo (PDF escaneado não t
 pypdf é opcional: sem ele a ficha funciona e só avisa que a leitura está desligada.
 """
 import io
+import logging
 import re
 import unicodedata
 from typing import List
@@ -16,6 +17,10 @@ try:
     import pypdf
 except ImportError:              # leitura de PDF desligada
     pypdf = None
+
+# A pypdf avisa a cada página quando um PDF usa fonte que ela lê melhor com fontTools (opcional);
+# o texto sai assim mesmo e o aviso só enche o log da tela. Erros continuam aparecendo.
+logging.getLogger("pypdf").setLevel(logging.ERROR)
 
 PAGINAS_MAX = 200
 TRECHO = 110                     # caracteres antes e depois do termo
