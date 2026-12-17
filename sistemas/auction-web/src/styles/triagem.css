@@ -1,0 +1,825 @@
+/* Triagem: abas do funil, barra de busca e filtros, cards de imóvel. */
+
+.abas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--linha-forte);
+}
+
+.aba {
+  position: relative;
+  appearance: none;
+  border: 0;
+  background: none;
+  text-align: left;
+  padding: 8px 14px 12px;
+  color: var(--tinta-2);
+  border-radius: var(--raio-controle) var(--raio-controle) 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition:
+    background-color var(--t-toque) var(--ease-saida),
+    color var(--t-toque) var(--ease-saida);
+}
+
+.aba:hover {
+  background: rgba(251, 250, 246, 0.7);
+}
+
+.aba__rotulo {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.aba__contagem {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--tinta);
+  align-self: flex-start;
+}
+
+.aba[aria-selected='true'] {
+  color: var(--indigo-escuro);
+}
+
+.aba[aria-selected='true'] .aba__contagem {
+  color: var(--indigo-escuro);
+}
+
+/* Contagens do filtro anterior enquanto as novas chegam: esmaecidas, para não enganar. */
+.aba__contagem,
+.triagem__pagamento .pilula__qtd {
+  transition: opacity var(--t-toque) var(--ease-saida);
+}
+
+.abas--atualizando .aba__contagem,
+.triagem__pagamento--atualizando .pilula__qtd {
+  opacity: 0.4;
+}
+
+.aba__sublinhado {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  border-radius: 2px 2px 0 0;
+  background: var(--indigo);
+}
+
+.aba:focus-visible {
+  outline-offset: -3px;
+}
+
+@media (max-width: 640px) {
+  .aba {
+    padding: 6px 8px 10px;
+  }
+
+  .aba__rotulo {
+    font-size: 12px;
+  }
+
+  .aba__contagem {
+    font-size: 18px;
+  }
+}
+
+.triagem__barra {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+}
+
+.triagem__busca {
+  flex: 1 1 320px;
+  max-width: 560px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.triagem__busca-rotulo {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--tinta-2);
+}
+
+.triagem__busca-campo {
+  flex: 1;
+  min-width: 0;
+}
+
+.pagamento-rapido {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pagamento-rapido__rotulo {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+  margin-right: 2px;
+}
+
+.triagem__ordem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--tinta-2);
+}
+
+.triagem__ordem .selecao {
+  width: auto;
+  min-width: 160px;
+  color: var(--tinta);
+  font-weight: 400;
+}
+
+@media (max-width: 900px) {
+  .triagem__ordem {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .triagem__barra {
+    gap: var(--sp-2);
+  }
+
+  .triagem__busca {
+    max-width: none;
+    flex-basis: 100%;
+  }
+
+  /* No celular a lupa e o campo bastam; o rótulo segue para o leitor de tela. */
+  .triagem__busca-rotulo {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .triagem__ordem {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .triagem__ordem > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .triagem__ordem .selecao {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .filtros-movel {
+    flex: 0 0 auto;
+  }
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: var(--sp-1);
+}
+
+.filtros__limpar {
+  margin-left: 4px;
+}
+
+.filtros-movel {
+  display: none;
+}
+
+.suspenso__nota {
+  margin: 0 2px 8px;
+  font-size: 12px;
+  color: var(--tinta-3);
+}
+
+.suspenso__nota--pe {
+  margin: var(--sp-2) 2px 0;
+}
+
+.suspenso__rodape--fim {
+  justify-content: flex-end;
+}
+
+.filtros-movel__folha {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.filtros-movel__folha .pagamento-rapido {
+  padding-bottom: var(--sp-2);
+}
+
+.filtros-movel__secao {
+  border-top: 1px solid var(--linha);
+}
+
+.filtros-movel__cabeca {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--tinta);
+  font: 500 15px/1.3 var(--sans);
+  text-align: left;
+}
+
+.filtros-movel__cabeca .pilula__resumo {
+  margin-left: auto;
+  max-width: 50%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.filtros-movel__seta {
+  flex: none;
+  margin-left: auto;
+  color: var(--tinta-3);
+  transition: transform var(--t-toque) var(--ease-saida);
+}
+
+.filtros-movel__cabeca .pilula__resumo + .filtros-movel__seta {
+  margin-left: 0;
+}
+
+.filtros-movel__secao--aberta .filtros-movel__seta {
+  transform: rotate(180deg);
+}
+
+.filtros-movel__corpo {
+  padding: 4px 2px var(--sp-3);
+}
+
+/* "Ver os imóveis" sempre à vista: o rodapé gruda no fim da folha enquanto ela rola. */
+.filtros-movel__folha > .suspenso__rodape {
+  position: sticky;
+  bottom: calc(var(--sp-4) * -1);
+  margin-bottom: calc(var(--sp-4) * -1);
+  padding-bottom: var(--sp-4);
+  background: var(--folha);
+  z-index: 1;
+}
+
+@media (max-width: 640px) {
+  .filtros,
+  .triagem__pagamento {
+    display: none;
+  }
+
+  .filtros-movel {
+    display: block;
+  }
+
+  .filtros-movel .suspenso > .botao {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.faixa__nota {
+  margin: calc(var(--sp-2) * -1) 0 var(--sp-3);
+}
+
+.faixa__atalhos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: var(--sp-3);
+}
+
+.faixa__atalhos .pilula {
+  min-height: 28px;
+  font-size: 13px;
+  padding: 2px 10px;
+}
+
+.faixa__campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--sp-3);
+}
+
+.campo-busca--painel {
+  margin-bottom: var(--sp-2);
+  min-height: 34px;
+}
+
+.suspenso__nada {
+  color: var(--tinta-3);
+  font-size: 13px;
+  padding: 8px 6px;
+}
+
+.marcar--alto {
+  align-items: flex-start;
+  padding: 8px 6px;
+}
+
+.marcar--alto input {
+  margin-top: 3px;
+}
+
+.marcar__ajuda {
+  display: block;
+  font-size: 13px;
+  color: var(--tinta-3);
+  line-height: 1.35;
+  margin-top: 1px;
+}
+
+.triagem__resumo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-size: 14px;
+  min-height: 22px;
+  scroll-margin-top: 80px;
+  border-radius: var(--raio-controle);
+}
+
+.triagem__resumo:focus {
+  outline: none;
+}
+
+.triagem__resumo:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 4px;
+}
+
+.triagem__resumo strong {
+  font-size: 15px;
+}
+
+.triagem__atalhos {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--tinta-3);
+  padding: 6px 8px;
+}
+
+.atalhos {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.triagem__dica-atalhos .dica__balao {
+  max-width: min(380px, calc(100vw - 32px));
+}
+
+.atalhos kbd {
+  background: transparent;
+  color: var(--folha);
+  border-color: rgba(251, 250, 246, 0.35);
+}
+
+@media (max-width: 900px) {
+  .triagem__atalhos {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Card do imóvel (horizontal)
+ */
+
+/* popLayout tira o card que sai do fluxo: a caixa precisa ser a referência de posição. */
+.lista-imoveis-caixa {
+  position: relative;
+  transition: opacity var(--t-camada) var(--ease-saida);
+}
+
+.lista-imoveis {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.lista-imoveis--trocando {
+  opacity: 0.55;
+}
+
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 292px;
+  gap: var(--sp-4) var(--sp-6);
+  padding: 14px 18px 14px 20px;
+  background: var(--folha);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-folha);
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    box-shadow var(--t-camada) var(--ease-saida),
+    border-color var(--t-camada) var(--ease-saida);
+}
+
+/* Régua de desconto: 4 px à esquerda, como nota na margem do livro. */
+.card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--linha);
+}
+
+.card[data-desconto='1']::before {
+  background: var(--desc-1);
+}
+
+.card[data-desconto='2']::before {
+  background: var(--desc-2);
+}
+
+.card[data-desconto='3']::before {
+  background: var(--desc-3);
+}
+
+.card:hover {
+  box-shadow: var(--sombra-sopro);
+  border-color: #d7d1c2;
+}
+
+.card:focus-visible {
+  outline: 3px solid var(--indigo);
+  outline-offset: 2px;
+  border-radius: var(--raio-folha);
+  box-shadow: var(--sombra-sopro);
+}
+
+.card--saiu {
+  background: #f8f6f0;
+}
+
+.card--carimbado {
+  pointer-events: none;
+}
+
+.card--carimbado > :not(.carimbo) {
+  opacity: 0.55;
+  transition: opacity 180ms var(--ease-saida);
+}
+
+.card__principal {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.card__topo {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.card__onde {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.card__categoria {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+}
+
+.card__tipo {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+
+.card__titulo {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  /* Texto corrido: o bairro longo quebra entre palavras (no celular não passa da borda). */
+  display: block;
+  overflow-wrap: break-word;
+}
+
+.card__link {
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+.card__link:hover {
+  text-decoration: underline;
+}
+
+.card__bairro {
+  font-weight: 400;
+  color: var(--tinta-2);
+}
+
+.card__uf {
+  display: inline-block;
+  white-space: nowrap;
+  margin-left: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tinta-3);
+  letter-spacing: 0.04em;
+}
+
+.card__endereco {
+  font-size: 14px;
+  color: var(--tinta-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card__fatos {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(96px, 0.8fr) minmax(86px, 0.7fr) minmax(110px, 1fr) minmax(200px, 1.6fr);
+  gap: var(--sp-3);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--linha);
+}
+
+.card__fatos dt {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 2px;
+}
+
+.card__fatos dd {
+  margin: 0;
+  font-size: 14px;
+  min-width: 0;
+}
+
+.card__modalidade {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card__praca dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+}
+
+.card__dias {
+  font-size: 12px;
+  min-height: 20px;
+  padding: 0 6px;
+}
+
+.card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.card__lateral {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding-left: var(--sp-5);
+  border-left: 1px solid var(--linha);
+  min-width: 0;
+}
+
+.card__fonte {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-size: 13px;
+  color: var(--tinta-2);
+}
+
+.card__fonte .fonte-marca__nome {
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+.card__id {
+  font-size: 12px;
+  color: var(--tinta-3);
+}
+
+.card__outros {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--indigo-escuro);
+  background: var(--indigo-claro);
+  border-radius: var(--raio-pilula);
+  padding: 1px 8px;
+}
+
+.card__preco {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.card__preco-rotulo {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+}
+
+.card__preco-valor {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.card__desconto {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 22px;
+}
+
+.card__desconto-valor {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--desc-2-texto);
+}
+
+.card__desconto-valor--n1 {
+  color: var(--desc-1-texto);
+}
+
+.card__desconto-valor--n3 {
+  color: var(--desc-3-texto);
+}
+
+/* Desconto publicado pela fonte (sem avaliação): cor neutra, não a escala verde. */
+.card__desconto-valor--fonte {
+  color: var(--tinta-2);
+}
+
+.card__sem-desconto {
+  font-size: 13px;
+}
+
+.card__avaliacao {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--tinta-3);
+}
+
+.card__avaliacao .num {
+  color: var(--tinta-2);
+}
+
+.card__avaliacao-nota {
+  white-space: nowrap;
+}
+
+.card__acoes {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.card__acoes .botao--primario {
+  min-width: 108px;
+}
+
+.card__visto {
+  display: none;
+}
+
+/* Carimbo: assinatura da triagem, cai sobre o card antes de ele sair. */
+.carimbo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  z-index: 3;
+  padding: 6px 16px;
+  font: 600 18px/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 3px double currentColor;
+  border-radius: 4px;
+  background: rgba(251, 250, 246, 0.86);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.carimbo--descartado {
+  color: var(--vermelho);
+}
+
+.carimbo--depois {
+  color: var(--ambar);
+}
+
+.carimbo--analisar {
+  color: var(--indigo);
+}
+
+.carimbo--identificado {
+  color: var(--tinta-2);
+}
+
+@media (max-width: 1100px) {
+  .card {
+    grid-template-columns: minmax(0, 1fr) 248px;
+  }
+
+  .card__fatos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .card {
+    grid-template-columns: 1fr;
+    padding: 14px 14px 14px 18px;
+    gap: var(--sp-3);
+  }
+
+  .card__lateral {
+    padding-left: 0;
+    border-left: 0;
+    padding-top: var(--sp-3);
+    border-top: 1px solid var(--linha);
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .card__fonte {
+    order: -1;
+  }
+
+  .card__acoes {
+    justify-content: stretch;
+  }
+
+  .card__acoes .botao {
+    flex: 1 1 auto;
+    min-height: 40px;
+  }
+
+  .card__endereco {
+    white-space: normal;
+  }
+}

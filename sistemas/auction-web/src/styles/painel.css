@@ -1,0 +1,545 @@
+/* Painel: faixa de números, gráficos e listas curtas. */
+
+.indicadores {
+  display: grid;
+  /* Sete números numa linha só; os rótulos quebram em duas linhas quando precisam. */
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  background: var(--folha);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-folha);
+}
+
+.indicador {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 14px 16px 14px;
+  border-right: 1px solid var(--linha);
+  color: var(--tinta);
+  text-decoration: none;
+  min-width: 0;
+  transition: background-color var(--t-toque) var(--ease-saida);
+}
+
+.indicador:last-child {
+  border-right: 0;
+}
+
+.indicador--link:hover {
+  background: var(--folha-quente);
+  text-decoration: none;
+}
+
+.indicador--link:focus-visible {
+  outline-offset: -3px;
+}
+
+.indicador__rotulo {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+  line-height: 1.3;
+  text-wrap: balance;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.indicador__rotulo svg {
+  color: var(--bronze);
+}
+
+/* Rótulo, valor e apoio em linhas comuns a todos: quando um rótulo quebra, os valores seguem alinhados. */
+@supports (grid-template-rows: subgrid) {
+  .indicador {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 3px;
+  }
+
+  .indicador__rotulo {
+    align-self: end;
+  }
+
+  .indicador__apoio {
+    align-self: start;
+  }
+}
+
+.indicador__valor {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  align-self: flex-start;
+}
+
+.indicador__apoio {
+  font-size: 13px;
+  color: var(--tinta-3);
+}
+
+@media (max-width: 1100px) {
+  .indicadores {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .indicador {
+    border-bottom: 1px solid var(--linha);
+  }
+}
+
+@media (max-width: 640px) {
+  .indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .indicador:nth-child(2n) {
+    border-right: 0;
+  }
+
+  /* Número ímpar de blocos: o último ocupa a linha toda (sem meia célula vazia). */
+  .indicador:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    border-bottom: 0;
+  }
+
+  .indicador__valor {
+    font-size: 24px;
+  }
+}
+
+.painel__grade {
+  display: grid;
+  gap: var(--sp-5);
+  align-items: start;
+}
+
+.painel__grade--2-1 {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.painel__grade--1-1 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.painel__grade--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.painel__grade > .folha {
+  height: 100%;
+}
+
+@media (max-width: 1180px) {
+  .painel__grade--2-1 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1100px) {
+  .painel__grade--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .painel__grade--2-1,
+  .painel__grade--1-1,
+  .painel__grade--3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.painel__rodando {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--indigo-escuro);
+  font-weight: 500;
+}
+
+.painel__nota,
+.funil__nota {
+  font-size: 13px;
+  margin-top: var(--sp-3);
+}
+
+.painel__aviso-velho {
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Histograma (faixas de desconto) */
+.histograma {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.histograma__coluna {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--tinta);
+  text-decoration: none;
+  border-radius: var(--raio-controle);
+  padding: 2px 0 0;
+}
+
+a.histograma__coluna:hover {
+  background: var(--folha-quente);
+}
+
+a.histograma__coluna:hover .histograma__barra {
+  background: var(--indigo-escuro);
+}
+
+.histograma__valor {
+  font-size: 12px;
+  color: var(--tinta-2);
+  min-height: 14px;
+}
+
+.histograma__trilho {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-bottom: 1px solid var(--linha-forte);
+}
+
+.histograma__barra {
+  display: block;
+  width: min(24px, 70%);
+  background: var(--indigo);
+  border-radius: 4px 4px 0 0;
+  transition: background-color var(--t-toque) var(--ease-saida);
+}
+
+.histograma__rotulo {
+  font-size: 12px;
+  line-height: 1.25;
+  color: var(--tinta-3);
+  text-align: center;
+  text-wrap: balance;
+  max-width: 100%;
+}
+
+/* Listas curtas de imóveis */
+.linhas-imovel,
+.linhas-job,
+.linhas-agenda,
+.jobs__rodando {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.linha-imovel {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: 8px 8px;
+  margin: 0 -8px;
+  border-radius: var(--raio-controle);
+  color: var(--tinta);
+  text-decoration: none;
+  border-bottom: 1px solid var(--linha);
+}
+
+.linhas-imovel li:last-child .linha-imovel {
+  border-bottom: 0;
+}
+
+.linha-imovel:hover {
+  background: var(--folha-quente);
+  text-decoration: none;
+}
+
+.linha-imovel__onde {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.linha-imovel__cidade {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.linha-imovel__cidade .apagado {
+  font-weight: 400;
+}
+
+.linha-imovel__fonte {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--tinta-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 4px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.linha-imovel__fonte .apagado {
+  overflow-wrap: anywhere;
+}
+
+.linha-imovel__lado {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+
+.linha-imovel__preco {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.linha-imovel__desconto {
+  font-size: 12px;
+  font-weight: 600;
+  text-align: right;
+}
+
+.linha-imovel__hora {
+  font-size: 13px;
+}
+
+.linha-imovel__pilha {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+/* Desconto que a fonte publica sem a avaliação: o número e de onde ele vem. */
+.linha-imovel__desconto-fonte {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.linha-imovel__nota {
+  font-size: 12px;
+  color: var(--tinta-3);
+}
+
+.linha-imovel__chip {
+  font-size: 12px;
+  min-height: 20px;
+}
+
+.queda {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+}
+
+.queda__valores {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+}
+
+.queda__valores s {
+  color: var(--tinta-3);
+  text-decoration-color: rgba(68, 72, 79, 0.5);
+}
+
+.queda__valores svg {
+  color: var(--tinta-3);
+}
+
+.queda__meta {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.queda__pct {
+  color: var(--verde);
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .linha-imovel {
+    gap: var(--sp-2);
+  }
+
+  .linha-imovel > .tipo-icone {
+    display: none;
+  }
+}
+
+/* Jobs */
+.jobs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.jobs__bloco {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.jobs__nada {
+  font-size: 13px;
+}
+
+.job-rodando {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--indigo-claro);
+  background: var(--indigo-lavado);
+  border-radius: var(--raio-folha);
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+.job-rodando:hover {
+  border-color: #c9cde2;
+  text-decoration: none;
+}
+
+.jobs__rodando {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.job-rodando__topo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.job-rodando__tempo {
+  margin-left: auto;
+  font-size: 13px;
+}
+
+.job-rodando__conta {
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+
+.linha-job {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto minmax(40px, auto);
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  margin: 0 -8px;
+  border-radius: var(--raio-controle);
+  color: var(--tinta);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.linha-job:hover {
+  background: var(--folha-quente);
+  text-decoration: none;
+}
+
+.linha-job__fonte,
+.linha-agenda__fonte {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 4px;
+  min-width: 0;
+}
+
+/* Só o nome da fonte encolhe (com reticências); o recorte e o logo ficam inteiros. */
+.linha-job__fonte .fonte-marca,
+.linha-agenda__fonte .fonte-marca {
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.linha-job__fonte .fonte-marca__nome,
+.linha-agenda__fonte .fonte-marca__nome {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* O recorte fica inteiro; se não couber ao lado do nome, desce para a linha de baixo. */
+.linha-job__fonte > .apagado,
+.linha-agenda__fonte > .apagado {
+  flex: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .linha-job {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    row-gap: 2px;
+  }
+
+  .linha-job__quando {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .linha-job__novos {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+.linha-job__quando {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.linha-job__novos {
+  font-size: 13px;
+  color: var(--indigo-escuro);
+  text-align: right;
+}
+
+.linha-agenda {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  padding: 4px 0;
+  min-width: 0;
+}
+
+.jobs__mais {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.linha-agenda__quando {
+  margin-left: auto;
+  flex: none;
+  font-size: 13px;
+  color: var(--tinta-2);
+}

@@ -1,0 +1,1189 @@
+/* Coletas: fontes, agendas, execuções e a página de uma execução. */
+
+.tabela__erro {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.tabela__sub {
+  display: block;
+  font-size: 12px;
+  color: var(--tinta-3);
+  font-family: var(--sans);
+}
+
+.tabela__progresso {
+  display: block;
+  width: 84px;
+  margin-top: 5px;
+}
+
+.linha--rodando td {
+  background: var(--indigo-lavado);
+}
+
+.linha--pendente td {
+  color: var(--tinta-3);
+}
+
+.contador--novos {
+  color: var(--verde);
+}
+
+.contador--saidos {
+  color: var(--vermelho-escuro);
+}
+
+.contador--avisos {
+  color: var(--ambar);
+}
+
+.contador--novos .zero,
+.contador--saidos .zero,
+.contador--avisos .zero {
+  color: var(--tinta-neutra);
+}
+
+.chip--rodando {
+  gap: 5px;
+}
+
+/* ---------------------------------------------------------------------------
+ * Cartões das fontes
+ */
+
+.cartoes-fonte {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--sp-4);
+}
+
+.cartoes-fonte.esqueleto--blocos {
+  display: grid;
+}
+
+.cartao-fonte {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  background: var(--folha-quente);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-folha);
+  min-width: 0;
+  transition:
+    border-color var(--t-toque) var(--ease-saida),
+    box-shadow var(--t-toque) var(--ease-saida);
+}
+
+.cartao-fonte:hover {
+  border-color: var(--linha-forte);
+  box-shadow: var(--sombra-sopro);
+}
+
+.cartao-fonte__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+
+.cartao-fonte__nome {
+  font-size: 16px;
+  font-weight: 600;
+  min-width: 0;
+}
+
+.cartao-fonte__nome .fonte-marca__nome {
+  font-weight: 600;
+}
+
+.cartao-fonte__descricao {
+  font-size: 13px;
+  color: var(--tinta-2);
+  line-height: 1.45;
+}
+
+.cartao-fonte__fatos {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3) var(--sp-4);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--linha);
+}
+
+.cartao-fonte__fatos dt {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+}
+
+.cartao-fonte__fatos dd {
+  margin: 2px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* "Última execução" ocupa a linha toda: rótulo numa linha, "há 30 min · durou 2 s" na outra. */
+.cartao-fonte__fatos > div:last-child {
+  grid-column: 1 / -1;
+}
+
+.cartao-fonte__ativos {
+  font-size: 18px !important;
+  font-weight: 600 !important;
+}
+
+.cartao-fonte__rodando {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: var(--raio-folha);
+  background: var(--indigo-lavado);
+  border: 1px solid rgba(58, 66, 112, 0.25);
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+.cartao-fonte__rodando:hover {
+  border-color: rgba(58, 66, 112, 0.5);
+  text-decoration: none;
+}
+
+.cartao-fonte__progresso {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--tinta-2);
+}
+
+.cartao-fonte__acompanhar {
+  margin-left: auto;
+  font-family: var(--sans);
+  font-weight: 600;
+  color: var(--indigo-escuro);
+}
+
+.cartao-fonte__erro {
+  font-size: 13px;
+  color: var(--vermelho-escuro);
+  background: var(--vermelho-fundo);
+  border-radius: var(--raio-folha);
+  padding: 6px 10px;
+  overflow-wrap: anywhere;
+}
+
+.cartao-fonte__erro--aviso {
+  color: var(--ambar);
+  background: var(--ambar-fundo);
+}
+
+.cartao-fonte__erro--neutro {
+  color: var(--tinta-2);
+  background: var(--folha-quente);
+}
+
+.cartao-fonte__tendencia {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cartao-fonte__sem-mudanca {
+  margin-top: auto;
+  line-height: 1.45;
+}
+
+.cartao-fonte__tendencia-titulo {
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+
+.cartao-fonte__acoes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--linha);
+}
+
+.cartao-fonte__dica {
+  font-size: 12px;
+  color: var(--tinta-3);
+  border: 1px dashed var(--linha-forte);
+  border-radius: var(--raio-pilula);
+  padding: 1px 8px;
+}
+
+.contadores {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.contadores > div {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.contadores dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+.contadores .contador--novos dd {
+  color: var(--verde);
+}
+
+.contadores .contador--saidos dd {
+  color: var(--vermelho-escuro);
+}
+
+.contadores .contador--avisos dd {
+  color: var(--ambar);
+}
+
+.contadores dt {
+  font-size: 12px;
+  color: var(--tinta-3);
+}
+
+/* Painel "Executar agora" */
+.executar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.executar__botao {
+  width: 100%;
+}
+
+.executar__arquivo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--linha);
+}
+
+.executar__ou {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tinta-2);
+}
+
+.executar__confirmar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: 12px;
+  border: 1px solid var(--indigo-claro);
+  background: var(--indigo-lavado);
+  border-radius: var(--raio-folha);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.executar__confirmar-acoes {
+  display: flex;
+  gap: var(--sp-2);
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.executar__escolha {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.executar__nome {
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* ---------------------------------------------------------------------------
+ * Agendas e importar
+ */
+
+/* Agendas com a largura toda (a tabela não rola); importar por link logo abaixo. */
+.coletas__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-5);
+  align-items: start;
+}
+
+.agendas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.agendas .ressalva {
+  margin-bottom: 0;
+}
+
+.agenda__campo-hora {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.agenda__horario {
+  width: 112px;
+  min-height: 34px;
+  padding: 4px 8px;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.agenda__erro {
+  font-size: 12px;
+  white-space: normal;
+  max-width: 220px;
+}
+
+.agenda--destaque td {
+  background: var(--indigo-lavado);
+  transition: background-color var(--t-camada) var(--ease-saida);
+}
+
+.agenda__recorte-movel {
+  display: none;
+}
+
+.agenda--desligada td {
+  color: var(--tinta-3);
+}
+
+.agenda--desligada .fonte-marca {
+  opacity: 0.7;
+}
+
+.agenda__ultima {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.agenda__ultima:hover .apagado {
+  text-decoration: underline;
+}
+
+.nova-agenda {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  background: var(--folha-quente);
+  border: 1px dashed var(--linha-forte);
+  border-radius: var(--raio-folha);
+}
+
+.nova-agenda__titulo {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nova-agenda__campos {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.2fr) minmax(200px, 1fr) 132px auto;
+  gap: var(--sp-3);
+  align-items: start;
+}
+
+/* O botão alinha com os campos (abaixo dos rótulos), mesmo quando um erro aparece embaixo. */
+.nova-agenda__botao {
+  margin-top: 22px;
+}
+
+.nova-agenda .entrada {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.nova-agenda__nota {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-size: 14px;
+  color: var(--tinta-2);
+}
+
+@media (max-width: 900px) {
+  .nova-agenda__campos {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .nova-agenda__botao {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .nova-agenda__campos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.agendas__nota {
+  font-size: 13px;
+}
+
+.importar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.importar__linha {
+  display: flex;
+  gap: var(--sp-2);
+}
+
+.importar__linha .entrada {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 480px) {
+  .importar__linha {
+    flex-direction: column;
+  }
+}
+
+.importar__sites {
+  font-size: 13px;
+  color: var(--tinta-2);
+}
+
+.importar__sites summary {
+  cursor: pointer;
+  color: var(--indigo);
+  font-weight: 500;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.importar__sites ul {
+  margin: var(--sp-2) 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+
+.importar__fonte {
+  font-weight: 500;
+  color: var(--tinta);
+}
+
+@media (pointer: coarse) {
+  .importar__sites summary {
+    min-height: 44px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Execuções
+ */
+
+.execucoes__filtros {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-3);
+}
+
+.campo--linha {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.campo--linha .selecao {
+  min-height: 32px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.execucoes__status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tabela--execucoes td {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  white-space: nowrap;
+}
+
+/* "Caixa · SP" numa linha, a origem (Tela, Agenda…) embaixo: duas colunas a menos na tabela. */
+.cel-fonte__linha {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.cel-fonte__rec {
+  color: var(--tinta-2);
+}
+
+/* A tabela cabe em 1280 px sem rolar: o recorte desce para baixo do nome e o erro quebra em até duas linhas. */
+.tabela--execucoes th,
+.tabela--execucoes td {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.tabela--execucoes .cel-fonte,
+.tabela--execucoes .cel-erro {
+  white-space: normal;
+}
+
+.tabela--execucoes .cel-fonte {
+  max-width: 210px;
+}
+
+.tabela--execucoes .cel-fonte__linha {
+  flex-wrap: wrap;
+  white-space: normal;
+  column-gap: 4px;
+  row-gap: 0;
+}
+
+.tabela--execucoes .cel-fonte__rec {
+  white-space: nowrap;
+}
+
+.tabela--execucoes .cel-erro {
+  min-width: 160px;
+}
+
+.tabela--execucoes .tabela__erro {
+  max-width: 260px;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* ---------------------------------------------------------------------------
+ * Tabelas que viram cartões abaixo de 720 px (agendas, execuções, coletas):
+ * nada de rolar para o lado; cada linha mostra o essencial em duas ou três linhas.
+ */
+
+@media (max-width: 720px) {
+  .tabela-rolagem--cartoes {
+    overflow-x: visible;
+    margin: 0;
+    padding: 0;
+  }
+
+  .tabela-rolagem--cartoes .tabela,
+  .tabela-rolagem--cartoes .tabela tbody {
+    display: block;
+  }
+
+  .tabela-rolagem--cartoes .tabela thead {
+    display: none;
+  }
+
+  .tabela-rolagem--cartoes .tabela tr {
+    display: grid;
+    gap: 6px 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--linha);
+  }
+
+  .tabela-rolagem--cartoes .tabela tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .tabela-rolagem--cartoes .tabela td {
+    display: block;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+    white-space: normal;
+  }
+
+  .tabela-rolagem--cartoes .tabela__linha-clicavel:hover td {
+    background: transparent;
+  }
+
+  .tabela-rolagem--cartoes .tabela__linha-clicavel:hover {
+    background: var(--folha-quente);
+  }
+
+  .tabela-rolagem--cartoes [data-rotulo]::before {
+    content: attr(data-rotulo);
+    display: block;
+    font-size: 12px;
+    color: var(--tinta-3);
+    font-family: var(--sans);
+  }
+
+  .tabela-rolagem--cartoes .agenda__recorte-movel {
+    display: inline;
+  }
+
+  .tabela-rolagem--cartoes .tabela .cel-origem,
+  .tabela-rolagem--cartoes .tabela td.agenda__recorte,
+  .tabela-rolagem--cartoes .tabela td.cel-erro--vazio {
+    display: none;
+  }
+
+  /* Agendas: "Caixa · SP" / horário e interruptor / próxima e última */
+  .tabela--agendas tr {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'fonte fonte'
+      'hora liga'
+      'prox ult';
+    align-items: end;
+  }
+
+  .tabela--agendas .agenda__fonte {
+    grid-area: fonte;
+    font-weight: 500;
+  }
+
+  .tabela--agendas .agenda__hora {
+    grid-area: hora;
+  }
+
+  .tabela--agendas .agenda__liga {
+    grid-area: liga;
+    justify-self: end;
+    text-align: right;
+  }
+
+  .tabela--agendas .agenda__proxima {
+    grid-area: prox;
+  }
+
+  .tabela--agendas .agenda__ult {
+    grid-area: ult;
+    justify-self: end;
+    text-align: right;
+  }
+
+  .tabela--agendas .agenda__horario {
+    min-height: 44px;
+    width: 128px;
+  }
+
+  /* Execuções e coletas: fonte e situação / início e duração / contagens / erro */
+  .tabela--cartoes tr {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .tabela--cartoes .cel-fonte {
+    grid-column: 1 / 4;
+    grid-row: 1;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .tabela--cartoes .cel-sit {
+    grid-column: 4 / 6;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .tabela--cartoes .cel-inicio {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .tabela--execucoes .cel-inicio .cel-data {
+    display: none;
+  }
+
+  .tabela--execucoes .cel-inicio .tabela__sub {
+    font-size: 14px;
+    color: var(--tinta-2);
+  }
+
+  .tabela--cartoes .cel-conta {
+    grid-row: 3;
+    text-align: left;
+  }
+
+  .tabela--cartoes .cel-erro {
+    grid-column: 1 / -1;
+  }
+
+  .tabela--cartoes .cel-erro .tabela__erro {
+    max-width: none;
+    white-space: normal;
+    display: block;
+  }
+
+  /* Coletas gravadas: data e hora no lugar da situação. */
+  .tabela--coletas .cel-inicio {
+    grid-column: 4 / 6;
+    grid-row: 1;
+    text-align: right;
+  }
+
+  .tabela--coletas .cel-conta {
+    grid-row: 2;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Uma execução
+ */
+
+.execucao__titulo {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.execucao__titulo .fonte-marca__nome {
+  font: inherit;
+}
+
+.execucao__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 14px;
+}
+
+.execucao__erro {
+  padding: 10px 14px;
+  border-radius: var(--raio-folha);
+  background: var(--vermelho-fundo);
+  border: 1px solid rgba(194, 59, 43, 0.3);
+  color: var(--vermelho-escuro);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* Parada a pedido: recado neutro (não é erro), com o que ficou gravado. */
+.execucao__parada {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 14px;
+  border-radius: var(--raio-folha);
+  background: var(--folha-quente);
+  border: 1px solid var(--linha-forte);
+  color: var(--tinta-2);
+  font-size: 14px;
+}
+
+.execucao__parada svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--tinta-3);
+}
+
+.execucao__parada p {
+  margin: 0;
+}
+
+.execucao__parada strong {
+  color: var(--tinta);
+  font-weight: 600;
+}
+
+.recortes__lotes {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 120px;
+  margin-top: 4px;
+}
+
+.recortes__lotes .tabela__sub {
+  white-space: nowrap;
+}
+
+.execucao__resumo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.execucao__contadores {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--sp-3);
+}
+
+.execucao__contador {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 14px;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-folha);
+  background: var(--folha-quente);
+  min-width: 0;
+}
+
+.execucao__contador-valor {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  align-self: flex-start;
+}
+
+.execucao__contador.contador--novos .execucao__contador-valor {
+  color: var(--verde);
+}
+
+.execucao__contador.contador--saidos .execucao__contador-valor {
+  color: var(--vermelho-escuro);
+}
+
+.execucao__contador.contador--avisos .execucao__contador-valor {
+  color: var(--ambar);
+}
+
+@media (max-width: 900px) {
+  .execucao__contadores {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .execucao__contadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.execucao__progresso {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--tinta-2);
+}
+
+/* Recortes com a largura toda (todas as colunas à vista), registro logo abaixo. */
+.execucao__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-5);
+  align-items: start;
+}
+
+.execucao__parcial {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--tinta-2);
+  margin-bottom: var(--sp-3);
+}
+
+.recortes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.recortes__mais {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-4);
+}
+
+.recortes__mais:empty {
+  display: none;
+}
+
+.tabela--recortes .cel-erro {
+  white-space: normal;
+  min-width: 200px;
+}
+
+.recortes__erro {
+  max-width: 360px;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.confirmar-parada {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.confirmar-parada__titulo {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.confirmar-parada__texto {
+  font-size: 14px;
+  color: var(--tinta-2);
+  line-height: 1.45;
+}
+
+.confirmar-parada__acoes {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-2);
+}
+
+.execucao__parando:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Recortes no celular: situação na primeira linha, tempo e contagens embaixo. */
+@media (max-width: 720px) {
+  .tabela--recortes .cel-inicio {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .tabela-rolagem--cartoes .tabela--recortes .linha--pendente td.cel-inicio,
+  .tabela-rolagem--cartoes .tabela--recortes .linha--pendente td.cel-conta {
+    display: none;
+  }
+
+  /* "Tempo 2 min 42 s" numa linha só. */
+  .tabela--recortes .cel-inicio::before {
+    display: inline;
+    margin-right: 6px;
+  }
+}
+
+.execucao__recorte {
+  font-weight: 600;
+}
+
+.execucao__parando {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--ambar);
+  font-weight: 600;
+}
+
+.confirmar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid rgba(194, 59, 43, 0.35);
+  background: var(--vermelho-fundo);
+  border-radius: var(--raio-controle);
+}
+
+/* Registro ao vivo */
+.registro {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.registro__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+.registro__filtro {
+  display: flex;
+  gap: 6px;
+}
+
+.registro__vivo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--indigo-escuro);
+}
+
+.registro__pulso {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--indigo);
+  animation: pulso 1.6s var(--ease-saida) infinite;
+}
+
+@keyframes pulso {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.registro__caixa {
+  max-height: 460px;
+  min-height: 180px;
+  overflow-y: auto;
+  background: var(--folha-quente);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-folha);
+  padding: 8px 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.registro__caixa:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 2px;
+}
+
+.registro__vazio {
+  padding: 8px 14px;
+  color: var(--tinta-3);
+  font-family: var(--sans);
+}
+
+.registro__linhas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.registro__linha {
+  display: grid;
+  grid-template-columns: 62px 44px minmax(0, 1fr);
+  gap: 8px;
+  padding: 2px 14px;
+}
+
+.registro__hora {
+  color: var(--tinta-3);
+}
+
+.registro__nivel {
+  color: var(--tinta-neutra);
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  padding-top: 1px;
+}
+
+.registro__mensagem {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* Celular: hora e nível numa linha, a mensagem com a largura toda embaixo. */
+@media (max-width: 640px) {
+  .registro__linha {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 8px;
+    row-gap: 0;
+    padding: 4px 12px;
+  }
+
+  .registro__linha + .registro__linha {
+    border-top: 1px solid var(--linha);
+  }
+
+  .registro__mensagem {
+    grid-column: 1 / -1;
+    white-space: pre-line;
+  }
+}
+
+.registro__linha--aviso {
+  background: rgba(255, 240, 194, 0.55);
+}
+
+.registro__linha--aviso .registro__nivel,
+.registro__linha--aviso .registro__mensagem {
+  color: var(--ambar);
+}
+
+.registro__linha--erro {
+  background: var(--vermelho-fundo);
+}
+
+.registro__linha--erro .registro__nivel,
+.registro__linha--erro .registro__mensagem {
+  color: var(--vermelho-escuro);
+}
+
+.registro__novas {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: var(--raio-pilula);
+  background: var(--indigo);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 12px;
+  box-shadow: var(--sombra-suspenso);
+}
+
+.registro__novas:hover {
+  background: var(--indigo-escuro);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .registro__pulso {
+    animation: none;
+  }
+}

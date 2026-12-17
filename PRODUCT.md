@@ -29,7 +29,7 @@ Three things together, none of which a portal or listing aggregator can truthful
 - Sources today: Caixa (CSV list per state, plus the property page read on demand), Mega Leilões, Soleon auctioneer sites and Portal Zuk (SP). Collection runs automatically once a day per source and region. No source is read in bulk beyond what was agreed, and blocks or robots.txt are never circumvented.
 - Documents: editais and matrículas in PDF, often scanned. They are read in a built-in viewer (pdf.js) that highlights the cited excerpt.
 - Brazilian real-estate auction terms the UI uses as-is: edital, matrícula, cartório/CRI, praça, lance mínimo, comitente, leiloeiro, arrematação, Leilão SFI, venda direta, desocupação, ITBI, IPTU.
-- The tool runs locally (Python stdlib server, SQLite) at 127.0.0.1. There is no public deployment.
+- The tool runs locally (NestJS API, React screens, SQLite) at 127.0.0.1. There is no public deployment.
 
 ## Capabilities and Constraints
 
@@ -48,8 +48,8 @@ Three things together, none of which a portal or listing aggregator can truthful
 
 ## Evidence on Hand
 
-- Real collected data in `captacao.db`: about 5,700 active listings, mostly in SP.
-- Saved real pages used as test samples: `tests/amostras/`, `tests/exemplo_caixa*.{csv,html}`.
+- Real collected data in `sistemas/auction-api/banco/auction.db`: about 5,700 active listings, mostly in SP.
+- Saved real pages used as test samples: `sistemas/auction-api/test/amostras/`.
 - Ruan's spreadsheet calculator (ROI, IRR, vacancy, SAC/PRICE financing) is the reference for the Simular step.
 - No testimonials, clients, pricing or performance claims exist, and none may be invented.
 

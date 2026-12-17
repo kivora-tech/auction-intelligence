@@ -1,0 +1,24 @@
+# Dependências e builds
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+
+# Ambiente: o .env vai para o git sem valores sensíveis; outros .env.* ficam fora.
+.env.*
+
+# Banco: os .db ficam fora do git (dados mudam a cada gravação);
+# banco/estrutura.sql (a estrutura inteira) é versionado
+banco/**/*.db
+banco/**/*.db-journal
+banco/**/*.db-wal
+banco/**/*.db-shm
+
+# Cópia local das páginas lidas pelos jobs (dados/cache_web) e arquivos anexados (dados/anexos)
+dados/
+
+.DS_Store
+*.log
+.vscode/*
+!.vscode/extensions.json
+.idea/

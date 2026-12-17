@@ -1,12 +1,4 @@
-captacao.db
 *.csv
-!tests/exemplo_caixa.csv
-__pycache__/
-*.pyc
+!sistemas/auction-api/test/amostras/*.csv
 .DS_Store
-backups/
-*.antes_migracao_*
-anexos/
-.venv/
-cache_web/
-logs/
+lixo/

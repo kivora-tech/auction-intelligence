@@ -1,0 +1,23 @@
+{
+  "name": "@auction/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Contrato do Auction Intelligence: tipos das tabelas e de cada rota da API (só tipos, sem código).",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.2"
+  }
+}
